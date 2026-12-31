@@ -1,0 +1,7 @@
+# Code owners for XAVERTISE ERP.
+# Pull requests require approval from a code owner before merging.
+# NOTE: @jaswinder2412 is the project owner's personal GitHub handle.
+# If the XAVERTISE organization uses a different owner/team handle,
+# update this file (for example to an org team) so required
+# code-owner review resolves correctly.
+* @jaswinder2412
