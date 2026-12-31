@@ -1,0 +1,56 @@
+name: CI
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify required documentation and configuration files exist
+        run: |
+          set -eu
+          missing=0
+          for file in \
+            README.md \
+            LICENSE \
+            CONTRIBUTING.md \
+            GOVERNANCE.md \
+            CODE_OF_CONDUCT.md \
+            SECURITY.md \
+            .gitignore \
+            .editorconfig \
+            .github/CODEOWNERS \
+            .github/PULL_REQUEST_TEMPLATE.md \
+            .github/ISSUE_TEMPLATE/bug_report.yml \
+            .github/ISSUE_TEMPLATE/feature_request.yml \
+            .github/workflows/ci.yml
+          do
+            if [ -f "$file" ]; then
+              echo "OK: $file"
+            else
+              echo "MISSING: $file"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Required repository files are missing."
+            exit 1
+          fi
+
+      - name: Verify licence is AGPL-3.0
+        run: |
+          set -eu
+          grep -q "GNU AFFERO GENERAL PUBLIC LICENSE" LICENSE
+          grep -q "Version 3, 19 November 2007" LICENSE
+          echo "LICENSE is the GNU AGPL v3 text."
