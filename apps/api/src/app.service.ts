@@ -1,16 +1,2 @@
-import { Injectable } from '@nestjs/common';
-import { DatabaseService } from './database/database.service.js';
-
-@Injectable()
-export class AppService {
-  constructor(private readonly database: DatabaseService) {}
-
-  async getHealth() {
-    const db = await this.database.check();
-    return {
-      status: db === 'error' ? 'degraded' : 'ok',
-      message: 'API is running',
-      database: db,
-    };
-  }
-}
+import { Injectable } from '@nestjs/common'; import { PrismaService } from './prisma/prisma.service.js';
+@Injectable() export class AppService{constructor(private prisma:PrismaService){} async getHealth(){try{await this.prisma.$queryRaw`SELECT 1`;return{status:'ok',message:'API is running',database:'connected'}}catch{return{status:'degraded',message:'API is running',database:process.env.DATABASE_URL?'error':'not_configured'}}}}
