@@ -107,9 +107,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             <p className="truncate text-xs text-slate-500">{demoProfile.role}</p>
           </div>
         </div>
-      </div>
-    </div>
-  );
+      <button onClick={()=>{localStorage.removeItem("erp_token");location.href="/auth/v2/login"}} className="mt-3 w-full rounded-xl bg-slate-950 p-2 text-white">Logout</button></div></div>);
 }
 
 /**

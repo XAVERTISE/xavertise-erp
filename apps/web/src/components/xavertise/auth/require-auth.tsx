@@ -1,0 +1,2 @@
+"use client"; import {useEffect,useState} from "react";
+export function RequireAuth({children}:{children:React.ReactNode}){const [ok,setOk]=useState(false);useEffect(()=>{const t=localStorage.getItem("erp_token");if(!t){location.href="/auth/v2/login";return;}fetch("https://xavertise-erp-api.onrender.com/auth/me",{headers:{Authorization:`Bearer ${t}`}}).then(r=>{if(!r.ok)throw 0;setOk(true)}).catch(()=>{localStorage.removeItem("erp_token");location.href="/auth/v2/login"})},[]);return ok?<>{children}</>:<p className="p-8">Checking login…</p>}

@@ -22,7 +22,7 @@ export function LoginForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [demoMessage, setDemoMessage] = useState<string | null>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors: FormErrors = {};
     if (!email.trim()) {
@@ -40,9 +40,7 @@ export function LoginForm() {
       setDemoMessage(null);
       return;
     }
-    setDemoMessage(
-      "This is a frontend demo — no authentication was performed, no credentials were sent, and nothing was stored. Real sign-in will be connected when the backend is built.",
-    );
+    try{ const res=await fetch("https://xavertise-erp-api.onrender.com/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email.trim(),password})}); const data=await res.json(); if(!res.ok) throw new Error(data.message||"Login failed"); localStorage.setItem("erp_token",data.accessToken); localStorage.setItem("erp_user",JSON.stringify(data)); window.location.href="/auth/register"; }catch(e){ setDemoMessage(e instanceof Error?e.message:"Login failed"); }
   }
 
   const inputClasses = (invalid: boolean) =>
@@ -59,7 +57,7 @@ export function LoginForm() {
       </h2>
       <p className="mt-2 text-slate-600">
         Sign in to your XAVERTISE ERP workspace.{" "}
-        <span className="font-medium text-cyan-800">Frontend demo only.</span>
+        <span className="font-medium text-cyan-800"></span>
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
@@ -175,10 +173,10 @@ export function LoginForm() {
       <p className="mt-8 text-center text-sm text-slate-600">
         Exploring the frontend?{" "}
         <Link
-          href="/dashboard/profile"
+          href="/auth/register"
           className="font-semibold text-cyan-700 transition hover:text-cyan-900"
         >
-          View the demo profile
+          Create company account
         </Link>{" "}
         or{" "}
         <Link href="/" className="font-semibold text-cyan-700 transition hover:text-cyan-900">
