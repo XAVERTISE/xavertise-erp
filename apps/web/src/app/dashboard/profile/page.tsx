@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Sidebar } from "@/components/xavertise/dashboard/sidebar";
 import { Topbar } from "@/components/xavertise/dashboard/topbar";
+import { RequireAuth } from "@/components/xavertise/auth/require-auth";
 import { ProfileForm } from "@/components/xavertise/dashboard/profile-form";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProfilePage() {
-  return (
+  return (<RequireAuth>
     <div className="flex min-h-screen bg-slate-50">
       <Sidebar />
       <div className="min-w-0 flex-1">
@@ -28,5 +29,5 @@ export default function ProfilePage() {
         </main>
       </div>
     </div>
-  );
+  </RequireAuth>);
 }

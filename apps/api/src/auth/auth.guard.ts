@@ -1,0 +1,2 @@
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common'; import { AuthService } from './auth.service.js';
+@Injectable() export class AuthGuard implements CanActivate { constructor(private auth:AuthService){} canActivate(c:ExecutionContext){ const req=c.switchToHttp().getRequest(); const t=req.headers.authorization?.replace('Bearer ',''); if(!t) throw new UnauthorizedException(); req.user=this.auth.verify(t); return true; } }
