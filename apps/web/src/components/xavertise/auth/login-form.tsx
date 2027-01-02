@@ -40,7 +40,7 @@ export function LoginForm() {
       setDemoMessage(null);
       return;
     }
-    try{ const res=await fetch("https://xavertise-erp-api.onrender.com/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email.trim(),password})}); const data=await res.json(); if(!res.ok) throw new Error(data.message||"Login failed"); localStorage.setItem("erp_token",data.accessToken); localStorage.setItem("erp_user",JSON.stringify(data)); window.location.href="/auth/register"; }catch(e){ setDemoMessage(e instanceof Error?e.message:"Login failed"); }
+    try{ const res=await fetch("https://xavertise-erp-api.onrender.com/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email.trim(),password})}); const data=await res.json(); if(!res.ok) throw new Error(data.message||"Login failed"); localStorage.setItem("erp_token",data.accessToken); localStorage.setItem("erp_user",JSON.stringify(data)); window.location.href="/dashboard/profile"; }catch(e){ setDemoMessage(e instanceof Error?e.message:"Login failed"); }
   }
 
   const inputClasses = (invalid: boolean) =>
