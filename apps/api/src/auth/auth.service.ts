@@ -2,6 +2,7 @@ import { BadRequestException, ConflictException, Injectable, UnauthorizedExcepti
 import * as bcrypt from 'bcryptjs';
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { isSuperAdminUser } from '../admin/admin.service.js';
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const ACCESS_TOKEN_TTL_SECONDS = 15 * 60; // short-lived access JWT
@@ -152,6 +153,6 @@ export class AuthService {
   }
 
   pub(u: any) {
-    return { id: u.id, companyId: u.companyId, email: u.email, fullName: u.fullName, role: u.role };
+    return { id: u.id, companyId: u.companyId, email: u.email, fullName: u.fullName, role: u.role, isSuperAdmin: isSuperAdminUser(u) };
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
   LayoutDashboard,
@@ -9,6 +10,8 @@ import {
   BarChart3,
   UserRound,
   Settings,
+  Building2,
+  ShieldCheck,
   LifeBuoy,
   ChevronsUpDown,
   Menu,
@@ -22,11 +25,22 @@ const navItems = [
   { label: "Customers", icon: Users, href: "#", active: false },
   { label: "Inventory", icon: Package, href: "#", active: false },
   { label: "Reports", icon: BarChart3, href: "#", active: false },
-  { label: "My Profile", icon: UserRound, href: "/dashboard/profile", active: true },
+  { label: "Organization", icon: Building2, href: "/dashboard/organization", active: false },
+  { label: "My Profile", icon: UserRound, href: "/dashboard/profile", active: false },
   { label: "Settings", icon: Settings, href: "#", active: false },
 ] as const;
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname();
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
+  useEffect(() => {
+    const token = localStorage.getItem("erp_token");
+    if (!token) return;
+    fetch("https://xavertise-erp-api.onrender.com/auth/me", { headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setIsSuperAdmin(!!d?.user?.isSuperAdmin))
+      .catch(() => {});
+  }, []);
   return (
     <div className="flex h-full flex-col">
       <div className="px-5 pt-6 pb-4">
@@ -61,19 +75,19 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               <Link
                 href={item.href}
                 onClick={onNavigate}
-                aria-current={item.active ? "page" : undefined}
+                aria-current={pathname === item.href ? "page" : undefined}
                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                  item.active
+                  pathname === item.href
                     ? "bg-cyan-50 text-cyan-900 ring-1 ring-cyan-100"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
                 }`}
               >
                 <item.icon
-                  className={`h-5 w-5 ${item.active ? "text-cyan-700" : "text-slate-400"}`}
+                  className={`h-5 w-5 ${pathname === item.href ? "text-cyan-700" : "text-slate-400"}`}
                   aria-hidden="true"
                 />
                 {item.label}
-                {!item.active && item.href === "#" && (
+                {item.href === "#" && (
                   <span className="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">
                     Soon
                   </span>
@@ -82,6 +96,24 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             </li>
           ))}
         </ul>
+
+        {isSuperAdmin && (
+          <>
+            <p className="px-3 pt-7 pb-2 text-[11px] font-bold tracking-[0.18em] text-slate-400 uppercase">
+              Super Admin
+            </p>
+            <ul className="space-y-1">
+              <li>
+                <Link href="/dashboard/super-admin/companies" onClick={onNavigate}
+                  aria-current={pathname === "/dashboard/super-admin/companies" ? "page" : undefined}
+                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${pathname === "/dashboard/super-admin/companies" ? "bg-cyan-50 text-cyan-900 ring-1 ring-cyan-100" : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"}`}>
+                  <ShieldCheck className="h-5 w-5 text-cyan-700" aria-hidden="true" />
+                  Companies
+                </Link>
+              </li>
+            </ul>
+          </>
+        )}
 
         <p className="px-3 pt-7 pb-2 text-[11px] font-bold tracking-[0.18em] text-slate-400 uppercase">
           Help
