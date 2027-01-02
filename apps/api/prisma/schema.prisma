@@ -17,6 +17,9 @@ model Company {
   email     String?
   phone     String?
   website   String?
+  description String?
+  logoUrl   String?  @map("logo_url")
+  employeeStrength Int? @map("employee_strength")
   address   String?
   timezone  String   @default("America/Toronto")
   currency  String   @default("CAD")
